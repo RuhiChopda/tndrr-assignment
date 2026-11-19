@@ -1,0 +1,10 @@
+Explain what a hash map is in two sentences.
+Write a Python function that checks if a string is a palindrome.
+What is 17 * 23? Show your steps.
+Summarise the plot of Romeo and Juliet in three sentences.
+Give me three tips for a first job interview.
+Translate "Where is the railway station?" into Hindi.
+A train leaves at 3pm going 60 km/h. How far has it gone by 5:30pm?
+Explain the difference between a list and a tuple in Python.
+Write a polite email declining a meeting invitation.
+Why is the sky blue? Answer like I'm ten years old.

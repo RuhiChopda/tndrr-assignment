@@ -1,0 +1,32 @@
+[
+  {
+    "input": "make a quick memo about take the medicine",
+    "want": "{\"intent\": \"note\", \"task\": \"take the medicine\"}",
+    "got": "{\"intent\": \"memo\", \"task\": \"take the medicine\"}"
+  },
+  {
+    "input": "ping me to return the book on Friday",
+    "want": "{\"intent\": \"reminder\", \"task\": \"return the book\", \"when\": \"on Friday\"}",
+    "got": "{\"intent\": \"meeting\", \"person\": \"I\", \"when\": \"on Friday\"}"
+  },
+  {
+    "input": "get Dev and me together in 2 hours",
+    "want": "{\"intent\": \"meeting\", \"person\": \"Dev\", \"when\": \"in 2 hours\"}",
+    "got": "{\"intent\": \"meeting\", \"person\": \"me\", \"when\": \"in 2 hours\", \"who\": \"Dev\"}"
+  },
+  {
+    "input": "ping me to check the mail in 2 hours",
+    "want": "{\"intent\": \"reminder\", \"task\": \"check the mail\", \"when\": \"in 2 hours\"}",
+    "got": "{\"intent\": \"ping\", \"task\": \"me\", \"when\": \"in 2 hours\"}"
+  },
+  {
+    "input": "ping me to call mom tomorrow at 5pm",
+    "want": "{\"intent\": \"reminder\", \"task\": \"call mom\", \"when\": \"tomorrow at 5pm\"}",
+    "got": "{\"intent\": \"meeting\", \"person\": \"me\", \"when\": \"tomorrow at 5pm\"}"
+  },
+  {
+    "input": "ping me to return the book tonight",
+    "want": "{\"intent\": \"reminder\", \"task\": \"return the book\", \"when\": \"tonight\"}",
+    "got": "{\"intent\": \"ping\", \"task\": \"me\", \"when\": \"tonight\"}"
+  }
+]

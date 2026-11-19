@@ -1,0 +1,32 @@
+{
+  "100": {
+    "hits": 8,
+    "n": 15,
+    "missed": [
+      "Which attention variant did the 34B and 70B Llama 2 models use instead of MQA?",
+      "Why do the authors hypothesize the results stay constant?",
+      "Which models are released to the general public for research and commercial use?",
+      "What do the authors say they develop and release in the abstract?",
+      "On what kind of prompts do the authors find the improvement particularly helpful?",
+      "What do the authors say about whether the models have saturated from learning on the training data?",
+      "What measures did the authors take to increase the safety of the models?"
+    ]
+  },
+  "300": {
+    "hits": 5,
+    "n": 15,
+    "missed": [
+      "Which attention variant did the 34B and 70B Llama 2 models use instead of MQA?",
+      "Why do the authors hypothesize the results stay constant?",
+      "What fraction of the total steps is used for warm-up, and what is the effective batch size?",
+      "Which models are released to the general public for research and commercial use?",
+      "What do the authors say they develop and release in the abstract?",
+      "On what kind of prompts do the authors find the improvement particularly helpful?",
+      "What do the authors say about whether the models have saturated from learning on the training data?",
+      "What does the paper say about Llama 2 as a technology and the testing done so far?",
+      "What has limited the development of LLMs to only a few players?",
+      "What measures did the authors take to increase the safety of the models?"
+    ]
+  },
+  "note": "transcribed from the Colab run log (Thu 19 Nov 2026)"
+}
