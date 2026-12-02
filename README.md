@@ -1,43 +1,167 @@
-# tndrr AI/ML internship assignment
+LLM Engineering Experiments
 
-Easiest path: open `run_all.ipynb` in Colab (T4 GPU) and run all cells.
+A hands-on exploration of Large Language Model engineering, covering parameter-efficient fine-tuning, retrieval-augmented generation (RAG), and local model optimization.
 
-Three small tasks, one folder each. Install once with
-`pip install -r requirements.txt`.
+This project explores how small language models can be adapted for structured tasks, how document retrieval systems can be implemented from scratch, and how quantization affects local inference performance.
 
-## Task 1: LoRA fine-tune (`task1_lora/`)
-Turns plain-English requests ("remind me to call mom tomorrow at 5pm") into
-a fixed JSON format with Qwen2.5-0.5B-Instruct. Run on a free Colab GPU:
+Project Overview
 
-    python make_data.py   # 450 train / 100 test (30 use unseen phrasings)
-    python train.py       # saves the adapter to out/lora
-    python eval.py        # base vs fine-tuned, writes misses.json
-    python mem_calc.py    # 7B memory: full vs LoRA vs QLoRA
+The repository contains three independent experiments:
 
-## Task 2: RAG from scratch (`task2_rag/`)
-Embeddings (bge-small) + FAISS, no frameworks. Put a public PDF (30+ pages)
-in the folder, then write 15 questions in `questions.json`. Each `passage`
-must be copied exactly from the document, under 40 words.
+1. LoRA Fine-tuning
 
-    python rag.py doc.pdf eval            # recall@5 at 100 and 300 words
-    python rag.py doc.pdf ask "question"  # answers via a local Ollama model
+Fine-tuning Qwen2.5-0.5B-Instruct using Low-Rank Adaptation (LoRA) to convert natural-language instructions into structured JSON outputs.
 
-## Task 3: local model (`task3_local/`)
-Needs Ollama running. Pass any two model tags to compare:
+Key concepts:
 
-    ollama pull qwen2.5:1.5b-instruct-fp16
-    ollama pull qwen2.5:1.5b-instruct-q4_K_M
-    python bench.py qwen2.5:1.5b-instruct-fp16 qwen2.5:1.5b-instruct-q4_K_M
-    python kv_calc.py   # edit the assumptions at the top first
+Parameter-efficient fine-tuning
 
-## Report
-After the runs, `python report.py` (from the repo root) builds `report.pdf`
-(under 4 pages). It pulls every number from the run outputs and marks gaps
-`[RUN NEEDED]`. `STUDY.md` has the explanations to learn from.
+Training and evaluation dataset generation
 
-## Still yours to do
-- Run everything and use your own numbers; nothing is pre-filled.
-- Pick the document and write the 15 questions.
-- Failure cases, the "why" for LoRA settings, BM25/re-ranker, KV cache and
-  quantisation explanations: write them in your own words.
-- 4-page PDF report, then submit before Thursday 19 Nov, 11:59 PM IST.
+Base model vs. fine-tuned model comparison
+
+LoRA and QLoRA memory considerations
+
+Technologies: Python, PyTorch, Hugging Face, PEFT, LoRA
+
+2. Retrieval-Augmented Generation from Scratch
+
+Implementing a RAG pipeline without high-level RAG frameworks.
+
+Key components:
+
+Document processing and chunking
+
+Text embeddings using BGE-small
+
+Vector similarity search using FAISS
+
+Retrieval evaluation using Recall@5
+
+Local answer generation through Ollama
+
+Technologies: Python, BGE-small, FAISS, Ollama
+
+3. Local Model Benchmarking
+
+Comparing local language model inference using FP16 and Q4 quantization.
+
+Key concepts:
+
+Model quantization
+
+Inference performance benchmarking
+
+Memory consumption comparison
+
+KV cache memory estimation
+
+Model size and performance trade-offs
+
+Technologies: Python, Ollama, Qwen
+
+Repository Structure
+
+tndrr-assignment/
+│
+├── task1_lora/
+│   ├── make_data.py
+│   ├── train.py
+│   ├── eval.py
+│   └── mem_calc.py
+│
+├── task2_rag/
+│   └── rag.py
+│
+├── task3_local/
+│   ├── bench.py
+│   └── kv_calc.py
+│
+├── run_all.ipynb
+├── report.py
+├── report.pdf
+├── STUDY.md
+├── requirements.txt
+└── README.md
+
+Getting Started
+
+Installation
+
+Clone the repository:
+
+git clone https://github.com/RuhiChopda/tndrr-assignment.git
+cd tndrr-assignment
+
+Install dependencies:
+
+pip install -r requirements.txt
+
+Running the Experiments
+
+Task 1 – LoRA Fine-tuning
+
+cd task1_lora
+python make_data.py
+python train.py
+python eval.py
+python mem_calc.py
+
+Task 2 – RAG Pipeline
+
+Add a public PDF document of at least 30 pages and prepare the evaluation questions in questions.json.
+
+python rag.py doc.pdf eval
+python rag.py doc.pdf ask "Your question here"
+
+Task 3 – Local Model Benchmarking
+
+Ensure Ollama is installed and running.
+
+ollama pull qwen2.5:1.5b-instruct-fp16
+ollama pull qwen2.5:1.5b-instruct-q4_K_M
+
+python bench.py qwen2.5:1.5b-instruct-fp16 qwen2.5:1.5b-instruct-q4_K_M
+python kv_calc.py
+
+Evaluation and Results
+
+The experiments are evaluated using:
+
+Fine-tuning: Base vs. fine-tuned model performance and failure cases.
+
+RAG: Retrieval quality using Recall@5.
+
+Quantization: Inference performance and memory requirements.
+
+Actual experimental results, hardware specifications and observations should be documented here after running the experiments.
+
+Key Learnings
+
+The project explores:
+
+How parameter-efficient fine-tuning adapts small language models.
+
+How embeddings and vector similarity search support document retrieval.
+
+How retrieval quality influences RAG responses.
+
+How quantization affects model memory and inference.
+
+Practical trade-offs involved in running language models locally.
+
+Documentation
+
+STUDY.md – Technical concepts and explanations.
+
+run_all.ipynb – Notebook for running the experiments.
+
+report.pdf – Experimental report.
+
+Author
+
+Ruhi Chopda
+
+Software Engineering | Python | Generative AI | Backend Development
+
+LinkedIn · GitHub
